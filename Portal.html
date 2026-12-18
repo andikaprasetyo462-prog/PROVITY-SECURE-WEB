@@ -6,20 +6,26 @@
 (() => {
  const main=document.querySelector('main'),card=document.querySelector('[data-key="sales_cabang"]');
  const action=card.querySelector('.action'),notice=card.querySelector('.notice');
+ const custab=document.querySelector('[data-key="sales_custab"]');
+ const custabAction=custab.querySelector('.action'),custabNotice=custab.querySelector('.notice');
  const menu=new URLSearchParams(location.search).get('menu');
  const selected=menu==='sales_cabang';
+ const custabSelected=menu==='sales_custab';
  const projectSelected=menu==='project_tracking';
  const project=document.querySelector('[data-key="project_tracking"]');
  // Hide Project Tracking until the authenticated backend confirms full branch access.
  project.hidden=true;
  if(projectSelected)document.body.classList.add('project-route-pending');
- const target='sales_cabang_secure_trial.html';
+ const target='sales_cabang_secure_trial.html',custabTarget='custab_secure.html';
  let checking=false;
  action.removeAttribute('href');action.setAttribute('aria-disabled','true');
+ custabAction.removeAttribute('href');custabAction.setAttribute('aria-disabled','true');
  action.addEventListener('click',e=>{if(action.getAttribute('aria-disabled')==='true')e.preventDefault();});
+ custabAction.addEventListener('click',e=>{if(custabAction.getAttribute('aria-disabled')==='true')e.preventDefault();});
  async function sync(){
   if(main.hidden||checking)return;checking=true;
   notice.textContent='Memverifikasi hak akses Sales Cabang…';
+  custabNotice.textContent='Memverifikasi hak akses Custab…';
   try{
    const cfg=window.PROVITY_CONFIG;
    if(!window.supabase||!cfg?.url||!cfg?.key)throw new Error('Konfigurasi belum tersedia');
@@ -37,12 +43,16 @@
    }
    action.href=target;action.removeAttribute('aria-disabled');
    notice.textContent=p.scope==='area'?'Ringkasan cabang + detail area '+p.area:'Akses seluruh cabang';
-   if(selected)location.replace(target);
+   if(selected){location.replace(target);return;}
+   custabAction.href=custabTarget;custabAction.removeAttribute('aria-disabled');
+   custabNotice.textContent=notice.textContent;
+   if(custabSelected)location.replace(custabTarget);
   }catch(e){
    project.hidden=true;
    if(projectSelected){location.replace('Portal.html');return;}
    action.removeAttribute('href');action.setAttribute('aria-disabled','true');notice.textContent=e.message;
-   if(selected){const d=document.querySelector('#detail p');if(d)d.textContent=e.message;}
+   custabAction.removeAttribute('href');custabAction.setAttribute('aria-disabled','true');custabNotice.textContent=e.message;
+   if(selected||custabSelected){const d=document.querySelector('#detail p');if(d)d.textContent=e.message;}
   }
  }
  new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['hidden']});
