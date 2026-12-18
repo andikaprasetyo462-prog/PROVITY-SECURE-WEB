@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Monitoring %MG Cabang Bekasi — Pertoko</title>
+<style>
+:root{--navy:#082d63;--blue:#1677d2;--teal:#149b8a;--ink:#182230;--muted:#68778a;--line:#dbe4ef;--bg:#f3f6fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:13px}.page{max-width:1500px;margin:auto;padding:22px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}h1{font-size:27px;margin:5px 0;color:var(--navy)}.subtitle{color:var(--muted);font-size:12px}.period{border:1px solid #c7d8ee;background:#eaf2ff;color:var(--navy);padding:9px 12px;border-radius:30px;font-weight:800}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,#082d63,#1056a2 70%,#1677d2);color:#fff;padding:23px;border-radius:15px;margin-bottom:15px}.hero .kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c9e2ff;font-weight:800}.hero h2{font-size:24px;margin:7px 0 5px}.hero p{margin:0;color:#e2eeff;line-height:1.5}.hero-code{font-size:30px;font-weight:900;text-align:right}.hero-code small{display:block;font-size:10px;color:#c9e2ff;margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:0 3px 10px #173b6507}.section-title{padding:12px 15px;background:#edf3fa;color:var(--navy);font-size:11px;font-weight:900;letter-spacing:.5px;border-bottom:1px solid var(--line)}.panel-body{padding:15px}
+.filters{display:grid;grid-template-columns:minmax(260px,1fr);gap:12px}.field label{display:block;font-size:11px;font-weight:800;color:#42536a;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #cbd7e5;background:#fff;border-radius:8px;padding:11px 10px;color:var(--ink);font:inherit;min-width:0}.help{font-size:10px;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.identity{border:1px solid #e3eaf2;background:#fbfcfe;border-radius:8px;padding:10px;min-width:0}.identity.segment{grid-column:1/-1}.label{font-size:9px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin-bottom:5px}.value{font-size:12px;font-weight:750;overflow-wrap:anywhere;line-height:1.4}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.kpi{border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0;position:relative}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}.kpi:nth-child(2):before,.kpi:nth-child(5):before{background:#24a7c8}.kpi:nth-child(3):before,.kpi:nth-child(6):before{background:#17a673}.kpi .value{font-size:clamp(16px,1.8vw,22px);color:var(--navy);font-weight:900;white-space:nowrap}.kpi .sub{font-size:10px;color:var(--muted);margin-top:5px}
+.dashboard-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.9fr);gap:14px;align-items:start}.dashboard-row>.panel{min-width:0}.dashboard-row .chart-labels{font-size:9px}.dashboard-row #ytd{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dashboard-row #priority{grid-template-columns:1fr!important}.dashboard-row #priority .identity{grid-column:auto}.chart-list{display:grid;gap:12px}.chart-card{border:1px solid #e2e9f2;border-radius:9px;padding:12px}.chart-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px}.chart-title{font-size:12px;font-weight:900;color:var(--navy)}.chart{width:100%;height:150px;display:block}.chart-labels{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin:3px 2.58% 0;color:var(--muted);font-size:9px;text-align:center;gap:0}.chart-labels span{min-width:0;line-height:1.35;overflow-wrap:anywhere}.chart-labels b{display:block;color:#42536a;font-size:9px;margin-bottom:2px}
+.history{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.history-card{border:1px solid var(--line);border-radius:9px;overflow:hidden}.history-heading{background:#edf3fa;color:var(--navy);font-size:10px;font-weight:900;padding:9px}.history-main{padding:11px}.history-value{font-size:15px;font-weight:900;color:var(--navy)}.history-sub{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+.table-wrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:8px}.table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;table-layout:auto;font-size:11px;font-variant-numeric:tabular-nums}.table th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:right;padding:8px 7px;white-space:nowrap;z-index:1}.table th:first-child,.table td:first-child{text-align:left}.table th:first-child,.table td:first-child{padding-left:10px;padding-right:10px}.table td{padding:7px;border-bottom:1px solid #e7edf4;text-align:right;white-space:nowrap}.table tbody tr:nth-child(even){background:#f8fafc}@media(min-width:1001px){.table th,.table td{padding-left:6px;padding-right:6px}.table th:first-child,.table td:first-child{padding-left:9px;padding-right:6px}.table th:nth-child(1),.table td:nth-child(1){width:82px}.table th:nth-child(2),.table td:nth-child(2){width:42px}.table th:nth-child(n+3),.table td:nth-child(n+3){white-space:nowrap}}.table td:first-child{font-weight:800;color:var(--navy)}
+.note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:10px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:10px}
+@media(max-width:1000px){.page{padding:15px}.filters{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-row{grid-template-columns:1fr}.history{grid-template-columns:repeat(5,minmax(130px,1fr));overflow:auto}}
+@media(max-width:620px){#ytd{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ytd .kpi{padding:12px 10px}#ytd .kpi .value{font-size:clamp(14px,4.3vw,19px);white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25}#ytd .kpi .sub{line-height:1.35;overflow-wrap:anywhere}#priority{grid-template-columns:repeat(3,minmax(0,1fr))!important}#priority .identity{padding:9px 7px}#priority .value{font-size:11px;overflow-wrap:anywhere}.page{padding:10px}.topline{align-items:flex-start;flex-direction:column}h1{font-size:23px}.hero{padding:16px;border-radius:11px}.hero h2{font-size:19px}.hero-code{font-size:23px}.filters{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.identity{padding:9px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.kpi{padding:11px}.kpi .value{font-size:17px}.panel-body{padding:10px}.history{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.dashboard-row{grid-template-columns:1fr;gap:10px}}
+@media(max-width:360px){#ytd{grid-template-columns:1fr 1fr!important}#ytd .kpi .value{font-size:14px}#priority{grid-template-columns:1fr!important}#priority .identity{padding:10px}.grid,.kpis{grid-template-columns:1fr}.hero-code{font-size:20px}}
+
+/* Revisi: seluruh header dan isi tabel detail data bulanan rata tengah */
+.table th,.table td{text-align:center!important}
+.table th:first-child,.table td:first-child{text-align:center!important}
+
+
+/* Revisi: kolom Periode (Bulan) dan HJ pada tabel detail bulanan tetap saat scroll horizontal */
+.table th:nth-child(1),.table td:nth-child(1){position:sticky;left:0;width:82px;min-width:82px;max-width:82px}
+.table th:nth-child(2),.table td:nth-child(2){position:sticky;left:82px;width:42px;min-width:42px;max-width:42px}
+.table th:nth-child(1),.table th:nth-child(2){z-index:5;background:var(--navy)}
+.table td:nth-child(1),.table td:nth-child(2){z-index:2;background:#fff}
+.table tbody tr:nth-child(even) td:nth-child(1),.table tbody tr:nth-child(even) td:nth-child(2){background:#f8fafc}
+.table td:nth-child(2){box-shadow:2px 0 4px #082d6312}
+
+/* Pembeda visual antara KPI Target dan Performance Oktober */
+.kpi.target-card{background:#eef5ff;border-color:#b9d2f5}
+.kpi.target-card:before{background:#2864b4!important}
+.kpi.target-card .label{color:#28558e}
+.kpi.performance-card{background:#edfaf4;border-color:#b9e6cf}
+.kpi.performance-card:before{background:#159765!important}
+.kpi.performance-card .label{color:#13754f}
+
+
+/* ===== FINAL VISUAL POLISH: modern, clear, positive and responsive ===== */
+:root{
+  --navy:#12356b;--blue:#2878e5;--teal:#0f9f8f;--ink:#172b4d;--muted:#63748b;
+  --line:#dce6f2;--bg:#f2f6fc;--card:#ffffff;
+  --mint:#e7f8f2;--sky:#eaf3ff;--amber:#fff4df;--violet:#f0edff;
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 8% 0%,#e5f1ff 0%,transparent 34%),radial-gradient(ellipse at 94% 5%,#e1faf2 0%,transparent 27%),var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.45}
+.page{max-width:1540px;padding:24px clamp(12px,2.2vw,30px) 32px}
+.topline{margin-bottom:18px;align-items:flex-start}
+.eyebrow{color:#2473d5;letter-spacing:1.7px}
+h1{font-size:clamp(23px,2vw,31px);letter-spacing:-.7px;line-height:1.15;color:#12356b}
+.subtitle{font-size:12px;line-height:1.6}
+.period{background:#e9f3ff;border-color:#c9ddfa;color:#1d5cab;box-shadow:0 3px 10px #1e5ca20b;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#10346d 0%,#1859a8 58%,#168cba 100%);padding:clamp(18px,2.5vw,30px);border-radius:20px;margin-bottom:18px;box-shadow:0 12px 28px #174b8522}
+.hero:after{content:"";position:absolute;width:270px;height:270px;right:10%;top:-170px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+.hero>*{position:relative;z-index:1}.hero .kicker{color:#c9f3f1;letter-spacing:1.8px}.hero h2{font-size:clamp(21px,2vw,29px);letter-spacing:-.45px}.hero p{max-width:760px;color:#e8f3ff}.hero-code{font-size:clamp(25px,3vw,36px);letter-spacing:-.8px}
+.panel{border:1px solid #dce7f4;border-radius:16px;margin-bottom:17px;box-shadow:0 5px 18px #173b650a;transition:box-shadow .18s ease,border-color .18s ease}
+.panel:hover{box-shadow:0 8px 24px #173b6510;border-color:#cbdcf0}
+.section-title{display:flex;align-items:center;gap:8px;padding:14px 17px;background:linear-gradient(90deg,#eef5ff,#f7fbff);color:#183e76;border-bottom:1px solid #e0eaf6;font-size:11px;letter-spacing:.7px}
+.panel-body{padding:clamp(12px,1.5vw,18px)}
+.field label{color:#425978;font-size:11px;letter-spacing:.15px}
+.field input,.field select{border:1px solid #cad9eb;border-radius:11px;padding:12px;background:#fbfdff;transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus{outline:none;border-color:#3988ed;box-shadow:0 0 0 3px #3988ed20;background:#fff}
+.help,.note{font-size:10px;line-height:1.65;color:#718198}
+.identity{background:linear-gradient(145deg,#fff,#f9fbff);border:1px solid #e0e9f4;border-radius:11px;padding:11px;transition:transform .15s,border-color .15s}
+.identity:hover{border-color:#bfd5f1;transform:translateY(-1px)}
+.identity.segment{background:linear-gradient(100deg,#eef8ff,#f2fbf8);border-color:#d2e9ed}
+.label{font-size:9px;color:#708198;letter-spacing:.8px}
+.value{color:#1b355c;font-size:12px;line-height:1.45}
+.kpis{gap:11px}
+.kpi{background:linear-gradient(150deg,#fff 0%,#fbfdff 100%);border:1px solid #dce7f4;border-radius:14px;padding:15px 14px;box-shadow:0 3px 10px #1b467508;transition:transform .16s,box-shadow .16s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 18px #1b467511}
+.kpi:before{width:4px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#3487f1,#54b8ef)}
+.kpi:nth-child(2):before,.kpi:nth-child(5):before{background:linear-gradient(180deg,#18a6bf,#63d2d0)}
+.kpi:nth-child(3):before,.kpi:nth-child(6):before{background:linear-gradient(180deg,#12a878,#65d6a4)}
+.kpi .value{color:#153d78;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:10px;line-height:1.5;color:#718198}
+.dashboard-row{gap:16px;align-items:stretch}
+.dashboard-row>.panel{height:fit-content}
+.chart-card{border:1px solid #e0e9f4;border-radius:13px;padding:13px;background:linear-gradient(180deg,#fff,#fbfdff)}
+.chart-head{margin-bottom:10px}
+.chart-title{color:#183e76;font-size:12px;letter-spacing:.1px}
+.chart{height:clamp(145px,13vw,180px)}
+.chart-labels{color:#718198;font-size:9px}
+.chart-labels b{color:#2e527f;font-variant-numeric:tabular-nums;font-size:9px}
+.table-wrap{border:1px solid #dce6f2;border-radius:12px;box-shadow:inset 0 1px 0 #fff}
+.table{font-size:11px}
+.table th{background:linear-gradient(180deg,#1d4f8f,#163c70);padding-top:11px;padding-bottom:11px;letter-spacing:.15px}
+.table td{padding-top:9px;padding-bottom:9px;border-bottom-color:#edf1f7}
+.table tbody tr:nth-child(even){background:#f5f9ff}
+.table tbody tr:hover{background:#eaf5ff}
+.table td:first-child{color:#204b82}
+.footer{padding:15px 8px;color:#8492a6}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid #62a5ff;outline-offset:2px}
+@media(min-width:1001px){
+ .dashboard-row{grid-template-columns:minmax(0,1.35fr) minmax(340px,.9fr);gap:17px}
+ .table-wrap{border-radius:12px}
+ .table th,.table td{padding-top:9px;padding-bottom:9px}
+}
+@media(max-width:1000px){
+ .page{padding:14px}
+ .hero{border-radius:16px}
+ .dashboard-row{grid-template-columns:minmax(0,1fr);gap:12px}
+ .panel{border-radius:14px}
+}
+@media(max-width:620px){
+ .page{padding:9px 9px 20px}
+ .topline{align-items:flex-start;gap:9px}
+ .period{padding:7px 9px;font-size:10px}
+ .hero{padding:17px;border-radius:14px;gap:12px}
+ .hero h2{font-size:21px}
+ .hero-code{font-size:23px}
+ .panel{margin-bottom:12px;border-radius:13px}
+ .section-title{padding:12px 13px;font-size:10px}
+ .panel-body{padding:11px}
+ .grid{gap:7px}
+ .identity{padding:9px}
+ .kpis{gap:7px}
+ .kpi{padding:12px 10px;border-radius:11px}
+ .kpi .value{font-size:clamp(14px,4vw,19px)}
+ .chart-card{padding:9px}
+ .chart{height:145px}
+ .chart-labels{font-size:8px;margin-left:2%;margin-right:2%}
+ .chart-labels b{font-size:8px;overflow-wrap:anywhere}
+ .table-wrap{border-radius:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+.kpi.gap-card{background:linear-gradient(145deg,#fff7e8 0%,#fff1d6 100%);border:1px solid #f2c46d;box-shadow:0 3px 12px #b7791f16}
+.kpi.gap-card:before{background:linear-gradient(180deg,#e99a20,#f2bd4b)!important}
+.kpi.gap-card .label{color:#89540b}
+.kpi.gap-card .gap-caption{font-size:9px;font-weight:800;letter-spacing:.045em;color:#8b5a13;margin-top:9px}
+.kpi.gap-card .gap-value{display:inline-flex;align-items:center;margin-top:3px;padding:5px 8px;border-radius:7px;background:#ffe1a8;color:#713f00;font-size:clamp(13px,1.35vw,17px);font-weight:900;line-height:1.25;white-space:normal}
+.kpi.gap-card .sub{margin-top:7px;color:#896a3d}
+
+.kpi.mg-highlight{background:linear-gradient(145deg,#eaf8ef 0%,#d8f2e1 100%);border:1px solid #8bd0a4;box-shadow:0 4px 14px #16834a1c}
+.kpi.mg-highlight:before{background:linear-gradient(180deg,#16834a,#55bd7d)!important}
+.kpi.mg-highlight .label{color:#14643b;font-weight:800}
+.kpi.mg-highlight .value{display:inline-flex;margin-top:5px;padding:5px 9px;border-radius:8px;background:#bfe8cc;color:#105c34;font-size:clamp(15px,1.5vw,20px);font-weight:900}
+.kpi.mg-highlight .mg-ach-label{display:block;width:fit-content;margin-top:9px;padding:5px 8px;border-radius:7px;background:#16834a;color:#fff;font-size:10px;font-weight:800;letter-spacing:.25px}
+.kpi.mg-highlight .mg-gap-caption{font-size:9px;font-weight:800;letter-spacing:.045em;color:#14643b;margin-top:9px}
+.kpi.mg-highlight .mg-ach-label{margin-top:3px}
+.kpi.mg-highlight .sub{margin-top:7px;color:#47775a}
+.mpd-comparison{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;align-items:stretch;margin-top:9px;min-width:0}
+.mpd-comparison>div{min-width:0}
+.mpd-comparison>div:first-child{display:flex;flex-direction:column;justify-content:flex-start;padding:9px 0;min-width:0}
+.mpd-comparison .value{font-size:clamp(13px,1.25vw,18px)!important;line-height:1.25;white-space:normal!important;overflow-wrap:anywhere;margin-top:5px}
+.mini-caption{font-size:8px;line-height:1.35;font-weight:800;color:#8b5a13;margin-top:5px;letter-spacing:.02em}
+.mpd-required{display:flex;flex-direction:column;justify-content:flex-start;border:1px solid #f0d39c;border-radius:9px;background:rgba(255,255,255,.48);padding:9px 10px;min-width:0}
+.mpd-required .mini-caption:first-child{margin-top:0;min-height:20px;display:flex;align-items:flex-start}
+.mpd-required-value{font-size:clamp(12px,1.1vw,16px);font-weight:900;color:#713f00;line-height:1.25;overflow-wrap:anywhere;margin-top:5px}
+.mpd-required .mini-caption:last-child{font-size:7.5px;font-weight:700;color:#896a3d;margin-top:5px}
+.kpi.gap-card .gap-caption{border-top:1px solid #edcf9b;padding-top:9px;margin-top:11px}
+@media(max-width:900px){.mpd-comparison{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.mpd-required{padding:8px}.mpd-required-value{font-size:clamp(11px,2.8vw,15px)}}
+@media(max-width:360px){.mpd-comparison{gap:7px}.mpd-required{padding:7px}.mini-caption{font-size:7px}}
+
+/* Layout KPI: baris target di atas, baris realisasi di bawah */
+.kpis{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;min-width:0}
+@media(max-width:620px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+@media(max-width:360px){.kpi-row{grid-template-columns:1fr}}
+
+/* Layout: To Ach Target dan Kekurangan MPD ditampilkan berdampingan */
+.kpi.gap-card .mpd-comparison{display:block;margin-top:9px}
+.kpi.gap-card .mpd-comparison>div:first-child{padding:2px 0 8px}
+.kpi.gap-card .gap-bottom-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;border-top:1px solid #edcf9b;padding-top:9px;margin-top:4px}
+.kpi.gap-card .gap-ach-block{min-width:0}
+.kpi.gap-card .gap-caption{margin-top:0}
+.kpi.gap-card .gap-ach-block .sub{margin-top:7px;color:#896a3d}
+.kpi.gap-card .mpd-required{justify-content:center;padding:9px 10px}
+.kpi.gap-card .mpd-required .mini-caption:first-child{min-height:0}
+@media(max-width:360px){.kpi.gap-card .gap-bottom-row{gap:7px}.kpi.gap-card .mpd-required{padding:7px}.kpi.gap-card .gap-ach-block .sub{font-size:8px}}
+.upload-panel{border:1px solid #b9d2f5}.upload-body{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 18px}.upload-heading{font-weight:900;color:var(--navy);font-size:14px}.upload-help{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}.upload-button{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;padding:11px 16px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}.upload-button:hover{background:#1056a2}.upload-status{grid-column:1/-1;font-size:11px;color:var(--muted);padding-top:5px}.upload-status.success{color:#087443;font-weight:800}.upload-status.error{color:#b42318;font-weight:800}@media(max-width:650px){.upload-body{grid-template-columns:1fr}.upload-button{width:100%}}
+.chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.chart{width:100%;height:auto;min-width:640px;display:block;overflow:visible}.chart-point-label{font-size:12px;font-weight:800;fill:#34465d;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.chart-month-label{font-size:12px;font-weight:800;fill:#42536a}@media(max-width:640px){.chart{min-width:690px}.chart-point-label{font-size:12px}.chart-month-label{font-size:12px}}
+[hidden]{display:none!important}.secure-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.secure-tools .upload-button{border:0;text-decoration:none;width:auto}.secure-tools .upload-button:disabled{opacity:.55;cursor:wait}.secure-tools .secondary{background:#eaf2ff;color:var(--navy)}@media(max-width:620px){.secure-tools .upload-button{flex:1 1 auto}}
+</style></head><body><main class="page">
+<section class="panel upload-panel"><div class="section-title">PROVITY SECURE · DATA ONLINE</div><div class="panel-body">
+<div class="secure-tools"><a id="homeLink" class="upload-button" href="Portal.html">← Kembali ke Portal</a><button class="upload-button" id="refreshOnline" type="button">REFRESH DATA ONLINE</button><button class="upload-button secondary" id="logoutMG" type="button">Logout</button></div>
+<div id="accessInfo" class="upload-help"></div><div id="uploadStatus" class="upload-status" role="status" aria-live="polite">Memeriksa sesi…</div>
+</div></section><div id="dashboardContent" hidden>
+<header class="topline"><div><div class="eyebrow">Performance Dashboard · Cabang Bekasi</div><h1>Monitoring %MG Per Toko</h1><div class="subtitle">Target, margin, dan tren performance bulanan berdasarkan sheet Pertoko.</div></div><div class="period" id="period"></div></header>
+<section class="panel"><div class="section-title" id="branchTitle">RINGKASAN CABANG BEKASI</div><div class="panel-body"><div class="grid" id="branchSummary"></div><div class="note" id="branchNote"></div></div></section>
+<section class="hero"><div><div class="kicker">Monitoring Pertoko</div><h2 id="heroName">Pilih toko</h2><p id="heroSub">Masukkan KDTK untuk menampilkan identitas dan performance toko.</p></div><div class="hero-code" id="heroCode">—<small>KODE TOKO</small></div></section>
+<section class="panel"><div class="section-title">PILIH & FILTER TOKO</div><div class="panel-body"><div class="filters">
+<div class="field"><label for="search">Cari KDTK atau Nama Toko</label><input id="search" type="search" list="storeCodes" placeholder="Ketik KDTK atau nama toko" autocomplete="off" spellcheck="false"><datalist id="storeCodes"></datalist><div class="help" id="count">Masukkan KDTK atau nama toko untuk menampilkan data toko.</div></div>
+</div></div></section>
+<section class="panel"><div class="section-title">IDENTITAS TOKO</div><div class="panel-body"><div class="grid" id="identity"></div></div></section>
+<section class="panel"><div class="section-title" id="targetTitle">TARGET & PERFORMANCE</div><div class="panel-body"><div class="kpis" id="kpis"></div></div></section>
+<section class="panel"><div class="section-title">DETAIL DATA BULANAN</div><div class="panel-body"><div class="table-wrap"><table class="table"><thead><tr><th style="width:82px;min-width:82px">Periode</th><th style="width:42px;min-width:42px">HJ</th><th>NETT</th><th>STRUK</th><th>APC</th><th>Margin Rp</th><th>%MG</th><th>Sales Nett Total</th><th>Margin Nett Total</th></tr></thead><tbody id="monthlyRows"></tbody></table></div><div class="note">Angka non-persentase ditampilkan tanpa desimal untuk kemudahan baca; nilai sumber tidak diubah di dalam data dashboard.</div></div></section>
+<section class="panel trend-panel"><div class="section-title" id="trendTitle">TREN BULANAN</div><div class="panel-body"><div class="chart-list" id="charts"></div><div class="note">Grafik menampilkan data dari kolom bulanan pada sumber. Nilai %MG dibaca sebagai poin persentase sebagaimana tersimpan di Excel.</div></div></section>
+
+<div class="footer">Sumber: MONITORING %MG CABANG.xlsx · Sheet Pertoko.</div>
+</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="provity-config-v4.js"></script><script>
+const DATA={"stores":[],"update":"","branch":null}, $=id=>document.getElementById(id), nf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}), nf2=new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}), jt2=v=>n(v)===null?'—':nf2.format(Number(v)/1000000)+' Jt', rp2=v=>n(v)===null?'—':'Rp '+nf2.format(Number(v));
+const dateOnly=v=>{if(!v)return '—';let d=new Date(v);return Number.isNaN(d.getTime())?txt(v):d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'})};
+const n=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(v), txt=v=>v===null||v===undefined||String(v).trim()===''?'—':String(v), rp=v=>n(v)===null?'—':'Rp '+nf.format(Number(v)), num=v=>n(v)===null?'—':nf.format(Number(v)), pct=v=>n(v)===null?'—':nf2.format(Number(v))+'%', esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(label,value,sub=''){const group=String(label).toUpperCase().startsWith('TARGET')?'target-card':'performance-card';return `<div class="kpi ${group}"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="sub">${esc(sub)}</div></div>`}
+function gapCard(label,value,gapValue,requiredMpd=null){return `<div class="kpi gap-card"><div class="label">${esc(label)}</div><div class="mpd-comparison"><div><div class="mini-caption">REALISASI SAAT INI</div><div class="value">${value}</div></div></div><div class="gap-bottom-row"><div class="gap-ach-block"><div class="gap-caption">TO ACH TARGET · PER HARI</div><div class="gap-value">${gapValue}</div><div class="sub">Selisih antara realisasi harian dan target harian</div></div>${requiredMpd!==null?`<div class="mpd-required"><div class="mini-caption">KEKURANGAN MPD UNTUK ACH TARGET %MG</div><div class="mpd-required-value">${requiredMpd}</div><div class="mini-caption">Dengan asumsi SPD periode ini tetap</div></div>`:''}</div></div>`}
+function mgCard(label,value,sub){return `<div class="kpi mg-highlight"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="mg-gap-caption">ACHIEVEMENT TO TARGET</div><div class="mg-ach-label">${esc(sub)}</div><div class="sub">Pencapaian realisasi %MG terhadap target %MG</div></div>`}
+function ident(label,value){return `<div class="identity"><div class="label">${esc(label)}</div><div class="value">${esc(txt(value))}</div></div>`}
+function filtered(){let q=$('search').value.trim().toLowerCase();return DATA.stores.filter(s=>!q||String(s.code??'').toLowerCase().includes(q)||String(s.name??'').toLowerCase().includes(q))}
+function listStores(keep){let a=filtered();$('count').textContent=`${a.length.toLocaleString('id-ID')} toko cocok · ${DATA.stores.length.toLocaleString('id-ID')} data toko`;let dl=$('storeCodes');dl.innerHTML=a.map(s=>`<option value="${esc(s.code)}" label="${esc(s.name)} · KDTK ${esc(s.code)}"></option><option value="${esc(s.name)}" label="KDTK ${esc(s.code)}"></option>`).join('');return keep||''}
+function chart(items,key,color,fmt){let vals=items.map(m=>n(m[key])),ok=vals.filter(v=>v!==null);if(!ok.length)return '<div class="help">Data tidak tersedia</div>';let min=Math.min(...ok),max=Math.max(...ok),span=max-min||Math.abs(max)||1,w=900,h=190,left=36,right=36,top=28,bottom=42,plotH=h-top-bottom,step=(w-left-right)/Math.max(items.length-1,1),pts=vals.map((v,i)=>v===null?null:[left+i*step,top+plotH-(v-min)/span*plotH]),path=pts.filter(Boolean).map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),labels=pts.map((q,i)=>{if(!q)return '';let label=key==='mg'?pct(vals[i]):jt2(vals[i]);let offset=(i%2===0?-13:22);let y=Math.max(13,Math.min(h-25,q[1]+offset));return `<text class="chart-point-label" x="${q[0]}" y="${y}" text-anchor="middle">${label}</text>`}).join('');return `<div class="chart-scroll"><svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${[0,1,2,3].map(i=>`<line x1="${left}" x2="${w-right}" y1="${top+i*plotH/3}" y2="${top+i*plotH/3}" stroke="#e5ebf3"/>`).join('')}<path d="${path}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((q,i)=>q?`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${color}"><title>${esc(items[i].period)}: ${fmt(vals[i])}</title></circle>`:'').join('')}${labels}${items.map((m,i)=>`<text class="chart-month-label" x="${left+i*step}" y="${h-12}" text-anchor="middle">${esc(m.period.split(' ')[0])}</text>`).join('')}</svg></div><div class="help">Min: ${key==='mg'?pct(min):jt2(min)} · Maks: ${key==='mg'?pct(max):jt2(max)}</div>`}
+function chartCard(title,unit,items,key,color,fmt){return `<div class="chart-card"><div class="chart-head"><div class="chart-title">${title}</div><div class="help">${unit}</div></div>${chart(items,key,color,fmt)}</div>`}
+function render(code){let s=DATA.stores.find(x=>x.code===code);if(!s)return;let m=s.months[s.months.length-1];$('heroName').textContent=s.name;$('heroSub').textContent=`${s.type||'Toko'} · ${s.kecamatan||'—'} · ${s.domain||'—'} · AM ${s.am||'—'} · AS ${s.as||'—'}`;$('heroCode').innerHTML=`${esc(s.code)}<small>KODE TOKO</small>`;
+$('identity').innerHTML=[ident('KODE TOKO',s.code),ident('NAMA TOKO',s.name),ident('AM',s.am),ident('AS',s.as),ident('TANGGAL BUKA',dateOnly(s.go)),ident('KECAMATAN',s.kecamatan),ident('DOMAIN',s.domain),ident('TIPE TOKO',s.type),ident('SUB CLASS',s.subclass),ident('TIPE HARGA',s.price_type),`<div class="identity segment"><div class="label">STORE SEGMENT</div><div class="value">${esc(txt(s.segment))}</div></div>`,ident('KOMPETITOR BRAND',s.competitor_brand),ident('KOMPETITOR NAMA',s.competitor_name),ident('JARAK KOMPETITOR',s.competitor_distance===null||s.competitor_distance===''?'—':num(s.competitor_distance)+' m')].join('');
+const daysInPeriod=m.period?new Date(Date.UTC(Number(m.period.split(' ')[1]),({Jan:0,Feb:1,Mar:2,Apr:3,Mei:4,Jun:5,Jul:6,Agu:7,Sep:8,Okt:9,Nov:10,Des:11}[m.period.split(' ')[0]]??0)+1,0)).getUTCDate():31;const periodLabel=m.period?m.period.toUpperCase():'PERIODE TERBARU';const mgAch=(n(s.target_mg)!==null&&Number(s.target_mg)!==0&&n(m.mg)!==null)?(Number(m.mg)/Number(s.target_mg))*100:null;const targetSpd=(n(s.target_sales)===null?null:Number(s.target_sales)/daysInPeriod);const spdGap=(targetSpd===null||n(m.nett)===null)?null:Math.max(0,targetSpd-Number(m.nett));const targetMpd=(n(s.target_margin)===null?null:Number(s.target_margin)/daysInPeriod);const mdpGap=(targetMpd===null||n(m.margin)===null)?null:Math.max(0,targetMpd-Number(m.margin));const mpdNeeded=(n(m.nett)===null||n(s.target_mg)===null||n(m.margin)===null)?null:Math.max(0,(Number(m.nett)*Number(s.target_mg)/100)-Number(m.margin));$('kpis').innerHTML=`<div class="kpi-row target-row">${[card('TARGET SPD',rp(targetSpd),'Target sales nett ÷ '+daysInPeriod+' hari '+m.period),card('TARGET MPD',rp(targetMpd),'Target margin ÷ '+daysInPeriod+' hari '+m.period),card('TARGET %MG',pct(s.target_mg),'Poin persentase')].join('')}</div><div class="kpi-row realization-row">${[gapCard(periodLabel+' · REALISASI SPD',rp(m.nett),rp(spdGap)),gapCard(periodLabel+' · REALISASI MPD',rp(m.margin),rp(mdpGap),rp(mpdNeeded)),mgCard(periodLabel+' · REALISASI %MG',pct(m.mg),'ACH TARGET %MG · '+(mgAch===null?'—':nf2.format(mgAch)+'%'))].join('')}</div>`;
+$('charts').innerHTML=[chartCard('NETT / SPD','Rp · kolom NETT',s.months,'nett','#1677d2',rp),chartCard('%MG','Poin persentase',s.months,'mg','#e29a20',pct)].join('');
+$('monthlyRows').innerHTML=s.months.map(m=>`<tr><td>${esc(m.period)}</td><td>${num(m.hj)}</td><td>${rp(m.nett)}</td><td>${num(m.struk)}</td><td>${rp(m.apc)}</td><td>${rp(m.margin)}</td><td>${pct(m.mg)}</td><td>${rp(m.sales_total)}</td><td>${rp(m.margin_total)}</td></tr>`).join('');
+const extra=$('extra');if(extra)extra.innerHTML=[ident('TARGET SALES',rp(s.target_sales)),ident('TARGET MARGIN Rp',rp(s.target_margin)),ident('TARGET %MG',pct(s.target_mg))].join('')}
+$('period').textContent='UPDATE SUMBER · '+DATA.update.toUpperCase();
+let current='';$('search').addEventListener('input',()=>{let q=$('search').value.trim().toLowerCase();listStores();let exact=DATA.stores.find(s=>String(s.code??'').toLowerCase()===q)||DATA.stores.find(s=>String(s.name??'').trim().toLowerCase()===q);if(exact){current=exact.code;render(current);$('count').textContent=`Toko ditemukan: ${exact.name} · KDTK ${exact.code}`}else {current='';$('heroName').textContent='Pilih toko';$('heroSub').textContent='Masukkan KDTK atau nama toko untuk menampilkan identitas dan performance toko.';$('heroCode').innerHTML='—<small>KODE TOKO</small>';$('identity').innerHTML='';$('kpis').innerHTML='';$('charts').innerHTML='';$('monthlyRows').innerHTML='';if($('extra'))$('extra').innerHTML='';}});
+$('search').addEventListener('change',()=>{let q=$('search').value.trim().toLowerCase(),exact=DATA.stores.find(s=>String(s.code??'').toLowerCase()===q)||DATA.stores.find(s=>String(s.name??'').trim().toLowerCase()===q);if(exact){$('search').value=exact.code;current=exact.code;render(current);$('count').textContent=`Toko ditemukan: ${exact.name} · KDTK ${exact.code}`}else if(q){$('count').textContent='KDTK atau nama toko tidak ditemukan. Periksa kembali pencarian.'}});listStores();
+const refreshButton=$('refreshOnline');
+const homeLink=$('homeLink');
+let sb=null,activeUser=null,loading=false,requestVersion=0;
+function clearData(){
+ DATA.stores=[];DATA.update='';DATA.branch=null;
+ $('dashboardContent').hidden=true; 
+ $('search').value='';$('storeCodes').replaceChildren();
+ ['identity','kpis','charts','monthlyRows','branchSummary'].forEach(id=>$(id).replaceChildren());
+ $('heroName').textContent='Pilih toko';$('heroSub').textContent='';
+ $('heroCode').innerHTML='—<small>KODE TOKO</small>'; $('period').textContent='';
+ $('accessInfo').textContent=''; current='';
+}
+function applySecureData(p){
+ if(p.schema!==1||!['branch','area'].includes(p.access?.scope)||!Array.isArray(p.stores)||!p.stores.length||!Array.isArray(p.months)||!p.months.length||typeof p.update!=='string'||!Number.isInteger(p.branch?.count)||!Array.isArray(p.branch.months))throw Error('Format data %MG belum sesuai.');
+ const months=p.months.map(m=>m.period);
+ if(!months.every(x=>/^(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des) [0-9]{4}$/.test(x)))throw Error('Periode data tidak valid.');
+ if(p.stores.some(s=>!Array.isArray(s.months)||s.months.length!==months.length||s.months.some((m,i)=>m.period!==months[i])||(p.access.scope==='area'&&s.am!==p.access.area)))throw Error('Data toko tidak sesuai dengan cakupan akses.');
+ const latest=p.branch.months.at(-1);
+ if(!latest||latest.period!==months.at(-1))throw Error('Ringkasan cabang belum sesuai.');
+ DATA.stores=p.stores; DATA.update=p.update; DATA.branch=p.branch;
+ $('accessInfo').textContent=p.access.scope==='area'?'AM '+p.access.area+' · Detail toko area sendiri':'Akses seluruh cabang · '+p.access.role;
+ $('period').textContent='UPDATE SUMBER · '+p.update.toUpperCase();
+ $('targetTitle').textContent='TARGET & PERFORMANCE '+months.at(-1).toUpperCase();
+ $('trendTitle').textContent='TREN BULANAN · '+months[0]+'–'+months.at(-1);
+ $('branchTitle').textContent='RINGKASAN CABANG BEKASI · '+months.at(-1).toUpperCase();
+ $('branchSummary').innerHTML=[ident('TOTAL TOKO CABANG',num(p.branch.count)),ident('SALES NETT TOTAL',rp(latest.sales_total)),ident('MARGIN NETT TOTAL',rp(latest.margin_total)),ident('%MG CABANG',pct(latest.mg))].join('');
+ $('branchNote').textContent='Akumulasi periode '+months.at(-1)+' sesuai data master. %MG cabang = total margin ÷ total sales nett × 100%.';
+ document.querySelector('.footer').textContent='Sumber: MONITORING %MG CABANG.xlsx · Sheet Pertoko · Update '+p.update+'.';
+ listStores(); $('search').value=DATA.stores[0].code; current=DATA.stores[0].code; render(current);
+ $('dashboardContent').hidden=false;
+ $('uploadStatus').className='upload-status success';
+ $('uploadStatus').textContent='Data online berhasil dimuat · '+num(DATA.stores.length)+' toko dalam cakupan akses · '+p.update;
+}
+async function loadSecure(){
+ if(loading)return;
+ loading=true;refreshButton.disabled=true;
+ const prev=$('search').value; const version=++requestVersion;
+ clearData();
+ const status=$('uploadStatus');status.className='upload-status';status.textContent='Memverifikasi sesi dan memuat data %MG…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  const cfg=window.PROVITY_CONFIG;
+  if(location.protocol==='file:')throw Error('Buka dashboard melalui Portal PROVITY-SECURE, bukan file lokal.');
+  if(!window.supabase||!cfg?.url||!cfg?.key)throw Error('Konfigurasi Supabase belum tersedia.');
+  if(!sb){
+   sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   sb.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'||(activeUser&&session?.user?.id!==activeUser)){
+     requestVersion++;clearData();location.replace('index.html?menu=mg_toko');
+    }
+   });
+  }
+  const {data:{session},error}=await sb.auth.getSession();
+  if(version!==requestVersion)return;
+  if(error||!session?.access_token){location.replace('index.html?menu=mg_toko');return;}
+  activeUser=session.user.id;
+  const res=await fetch(cfg.url.replace(/\/$/,'')+'/functions/v1/portal-mg?mode=dashboard',{cache:'no-store',signal:controller.signal,headers:{Authorization:'Bearer '+session.access_token,apikey:cfg.key}});
+  const p=await res.json().catch(()=>({}));
+  if(version!==requestVersion)return;
+  if(res.status===401){clearData();status.textContent='Sesi tidak valid. Silakan login kembali.';await sb.auth.signOut({scope:'local'});location.replace('index.html?menu=mg_toko');return;}
+  if(!res.ok)throw Error(p.error||'HTTP '+res.status);
+  applySecureData(p);
+  const chosen=DATA.stores.find(s=>s.code===prev);
+  if(chosen){$('search').value=chosen.code;current=chosen.code;listStores();render(current);}
+ }catch(e){
+  if(version!==requestVersion)return;
+  clearData();status.className='upload-status error';status.textContent='Gagal memuat: '+(e.name==='AbortError'?'Waktu tunggu melebihi 45 detik. Coba refresh.':e.message);
+ }finally{clearTimeout(timer);loading=false;refreshButton.disabled=false;}
+}
+refreshButton.addEventListener('click',loadSecure);
+$('logoutMG').addEventListener('click',async()=>{requestVersion++;clearData();if(sb)await sb.auth.signOut({scope:'local'});location.replace('index.html');});
+window.addEventListener('pageshow',e=>{if(e.persisted)loadSecure();});
+window.addEventListener('load',loadSecure,{once:true});
+</script></body></html>

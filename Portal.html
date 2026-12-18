@@ -8,8 +8,14 @@
  const action=card.querySelector('.action'),notice=card.querySelector('.notice');
  const custab=document.querySelector('[data-key="sales_custab"]');
  const custabAction=custab.querySelector('.action'),custabNotice=custab.querySelector('.notice');
+ const mg=document.querySelector('[data-key="mg_toko"]');
+ const mgAction=mg.querySelector('.action'),mgNotice=mg.querySelector('.notice');
+ const mgTarget='mg_secure.html';
+ mgAction.removeAttribute('href');mgAction.setAttribute('aria-disabled','true');
+ mgAction.addEventListener('click',e=>{if(mgAction.getAttribute('aria-disabled')==='true')e.preventDefault();});
  const menu=new URLSearchParams(location.search).get('menu');
  const selected=menu==='sales_cabang';
+ const mgSelected=menu==='mg_toko';
  const custabSelected=menu==='sales_custab';
  const projectSelected=menu==='project_tracking';
  const project=document.querySelector('[data-key="project_tracking"]');
@@ -46,13 +52,26 @@
    if(selected){location.replace(target);return;}
    custabAction.href=custabTarget;custabAction.removeAttribute('aria-disabled');
    custabNotice.textContent=notice.textContent;
-   if(custabSelected)location.replace(custabTarget);
+   if(custabSelected){location.replace(custabTarget);return;}
+   mgNotice.textContent='Memverifikasi hak akses %MG…';
+   try{
+    const mgResponse=await fetch(cfg.url.replace(/\/$/,'')+'/functions/v1/portal-mg?mode=access',{cache:'no-store',headers:{Authorization:'Bearer '+session.access_token,apikey:cfg.key}});
+    const m=await mgResponse.json();
+    if(!mgResponse.ok||!m.success||!['branch','area'].includes(m.scope))throw new Error(m.error||'Akses %MG belum tersedia');
+    mgAction.href=mgTarget;mgAction.removeAttribute('aria-disabled');
+    mgNotice.textContent=m.scope==='area'?'Ringkasan cabang + detail area '+m.area:'Akses seluruh cabang';
+    if(mgSelected)location.replace(mgTarget);
+   }catch(e){
+    mgAction.removeAttribute('href');mgAction.setAttribute('aria-disabled','true');mgNotice.textContent=e.message;
+    if(mgSelected){const d=document.querySelector('#detail p');if(d)d.textContent=e.message;}
+   }
   }catch(e){
    project.hidden=true;
    if(projectSelected){location.replace('Portal.html');return;}
    action.removeAttribute('href');action.setAttribute('aria-disabled','true');notice.textContent=e.message;
    custabAction.removeAttribute('href');custabAction.setAttribute('aria-disabled','true');custabNotice.textContent=e.message;
-   if(selected||custabSelected){const d=document.querySelector('#detail p');if(d)d.textContent=e.message;}
+   mgAction.removeAttribute('href');mgAction.setAttribute('aria-disabled','true');mgNotice.textContent=e.message;
+   if(selected||custabSelected||mgSelected){const d=document.querySelector('#detail p');if(d)d.textContent=e.message;}
   }
  }
  new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['hidden']});
