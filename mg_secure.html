@@ -178,6 +178,20 @@ button,input,select{font-family:inherit}
 .upload-panel{border:1px solid #b9d2f5}.upload-body{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 18px}.upload-heading{font-weight:900;color:var(--navy);font-size:14px}.upload-help{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}.upload-button{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;padding:11px 16px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}.upload-button:hover{background:#1056a2}.upload-status{grid-column:1/-1;font-size:11px;color:var(--muted);padding-top:5px}.upload-status.success{color:#087443;font-weight:800}.upload-status.error{color:#b42318;font-weight:800}@media(max-width:650px){.upload-body{grid-template-columns:1fr}.upload-button{width:100%}}
 .chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.chart{width:100%;height:auto;min-width:640px;display:block;overflow:visible}.chart-point-label{font-size:12px;font-weight:800;fill:#34465d;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.chart-month-label{font-size:12px;font-weight:800;fill:#42536a}@media(max-width:640px){.chart{min-width:690px}.chart-point-label{font-size:12px}.chart-month-label{font-size:12px}}
 [hidden]{display:none!important}.secure-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.secure-tools .upload-button{border:0;text-decoration:none;width:auto}.secure-tools .upload-button:disabled{opacity:.55;cursor:wait}.secure-tools .secondary{background:#eaf2ff;color:var(--navy)}@media(max-width:620px){.secure-tools .upload-button{flex:1 1 auto}}
+
+/* Cascading AM / AS / store filters; responsive and accessible. */
+.mg-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.75fr) minmax(0,1.75fr);align-items:end;gap:10px}
+.mg-filters .field{min-width:0}
+.mg-filters select,.mg-filters input{height:44px}
+.mg-filters select:disabled,.mg-filters input:disabled{background:#eff3f8;color:#536982;cursor:not-allowed;opacity:1}
+.filter-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.filter-bottom .help{margin:0;font-size:11px}
+.filter-reset{border:1px solid #cad9eb;border-radius:8px;background:#fff;color:var(--navy);padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}
+.filter-reset:hover{background:#eaf2ff}.filter-reset:disabled{opacity:.5;cursor:not-allowed}
+#filterScope{line-height:1.5;margin-top:4px}
+@media(max-width:1000px){.mg-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.mg-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.mg-filters .store-field,.mg-filters .search-field{grid-column:1/-1}}
+
 </style></head><body><main class="page">
 <section class="panel upload-panel"><div class="section-title">PROVITY SECURE · DATA ONLINE</div><div class="panel-body">
 <div class="secure-tools"><a id="homeLink" class="upload-button" href="Portal.html">← Kembali ke Portal</a><button class="upload-button" id="refreshOnline" type="button">REFRESH DATA ONLINE</button><button class="upload-button secondary" id="logoutMG" type="button">Logout</button></div>
@@ -185,10 +199,17 @@ button,input,select{font-family:inherit}
 </div></section><div id="dashboardContent" hidden>
 <header class="topline"><div><div class="eyebrow">Performance Dashboard · Cabang Bekasi</div><h1>Monitoring %MG Per Toko</h1><div class="subtitle">Target, margin, dan tren performance bulanan berdasarkan sheet Pertoko.</div></div><div class="period" id="period"></div></header>
 <section class="panel"><div class="section-title" id="branchTitle">RINGKASAN CABANG BEKASI</div><div class="panel-body"><div class="grid" id="branchSummary"></div><div class="note" id="branchNote"></div></div></section>
+<section class="panel"><div class="section-title">PILIH & FILTER TOKO</div><div class="panel-body">
+<div class="filters mg-filters">
+  <div class="field"><label for="filterAM">Pilih AM</label><select id="filterAM" disabled><option value="">Semua AM</option></select></div>
+  <div class="field"><label for="filterAS">Pilih AS</label><select id="filterAS" disabled><option value="">Semua AS</option></select></div>
+  <div class="field store-field"><label for="filterStore">Pilih Toko</label><select id="filterStore" disabled><option value="">Pilih KDTK / Nama Toko</option></select></div>
+  <div class="field search-field"><label for="search">Cari KDTK atau Nama Toko</label><input id="search" type="search" list="storeCodes" placeholder="Ketik kode atau nama toko" autocomplete="off" spellcheck="false" disabled><datalist id="storeCodes"></datalist></div>
+</div>
+<div class="filter-bottom"><div class="help" id="count" role="status" aria-live="polite">Memuat pilihan toko…</div><button id="resetFilters" type="button" class="filter-reset" disabled>Reset Filter</button></div>
+<div class="help" id="filterScope"></div></div></section>
 <section class="hero"><div><div class="kicker">Monitoring Pertoko</div><h2 id="heroName">Pilih toko</h2><p id="heroSub">Masukkan KDTK untuk menampilkan identitas dan performance toko.</p></div><div class="hero-code" id="heroCode">—<small>KODE TOKO</small></div></section>
-<section class="panel"><div class="section-title">PILIH & FILTER TOKO</div><div class="panel-body"><div class="filters">
-<div class="field"><label for="search">Cari KDTK atau Nama Toko</label><input id="search" type="search" list="storeCodes" placeholder="Ketik KDTK atau nama toko" autocomplete="off" spellcheck="false"><datalist id="storeCodes"></datalist><div class="help" id="count">Masukkan KDTK atau nama toko untuk menampilkan data toko.</div></div>
-</div></div></section>
+
 <section class="panel"><div class="section-title">IDENTITAS TOKO</div><div class="panel-body"><div class="grid" id="identity"></div></div></section>
 <section class="panel"><div class="section-title" id="targetTitle">TARGET & PERFORMANCE</div><div class="panel-body"><div class="kpis" id="kpis"></div></div></section>
 <section class="panel"><div class="section-title">DETAIL DATA BULANAN</div><div class="panel-body"><div class="table-wrap"><table class="table"><thead><tr><th style="width:82px;min-width:82px">Periode</th><th style="width:42px;min-width:42px">HJ</th><th>NETT</th><th>STRUK</th><th>APC</th><th>Margin Rp</th><th>%MG</th><th>Sales Nett Total</th><th>Margin Nett Total</th></tr></thead><tbody id="monthlyRows"></tbody></table></div><div class="note">Angka non-persentase ditampilkan tanpa desimal untuk kemudahan baca; nilai sumber tidak diubah di dalam data dashboard.</div></div></section>
@@ -196,46 +217,134 @@ button,input,select{font-family:inherit}
 
 <div class="footer">Sumber: MONITORING %MG CABANG.xlsx · Sheet Pertoko.</div>
 </div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="provity-config-v4.js"></script><script>
-const DATA={"stores":[],"update":"","branch":null}, $=id=>document.getElementById(id), nf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}), nf2=new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}), jt2=v=>n(v)===null?'—':nf2.format(Number(v)/1000000)+' Jt', rp2=v=>n(v)===null?'—':'Rp '+nf2.format(Number(v));
+const DATA={"stores":[],"update":"","branch":null,"access":null}, $=id=>document.getElementById(id), nf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}), nf2=new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}), jt2=v=>n(v)===null?'—':nf2.format(Number(v)/1000000)+' Jt', rp2=v=>n(v)===null?'—':'Rp '+nf2.format(Number(v));
 const dateOnly=v=>{if(!v)return '—';let d=new Date(v);return Number.isNaN(d.getTime())?txt(v):d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'})};
 const n=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(v), txt=v=>v===null||v===undefined||String(v).trim()===''?'—':String(v), rp=v=>n(v)===null?'—':'Rp '+nf.format(Number(v)), num=v=>n(v)===null?'—':nf.format(Number(v)), pct=v=>n(v)===null?'—':nf2.format(Number(v))+'%', esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function card(label,value,sub=''){const group=String(label).toUpperCase().startsWith('TARGET')?'target-card':'performance-card';return `<div class="kpi ${group}"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="sub">${esc(sub)}</div></div>`}
 function gapCard(label,value,gapValue,requiredMpd=null){return `<div class="kpi gap-card"><div class="label">${esc(label)}</div><div class="mpd-comparison"><div><div class="mini-caption">REALISASI SAAT INI</div><div class="value">${value}</div></div></div><div class="gap-bottom-row"><div class="gap-ach-block"><div class="gap-caption">TO ACH TARGET · PER HARI</div><div class="gap-value">${gapValue}</div><div class="sub">Selisih antara realisasi harian dan target harian</div></div>${requiredMpd!==null?`<div class="mpd-required"><div class="mini-caption">KEKURANGAN MPD UNTUK ACH TARGET %MG</div><div class="mpd-required-value">${requiredMpd}</div><div class="mini-caption">Dengan asumsi SPD periode ini tetap</div></div>`:''}</div></div>`}
 function mgCard(label,value,sub){return `<div class="kpi mg-highlight"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="mg-gap-caption">ACHIEVEMENT TO TARGET</div><div class="mg-ach-label">${esc(sub)}</div><div class="sub">Pencapaian realisasi %MG terhadap target %MG</div></div>`}
 function ident(label,value){return `<div class="identity"><div class="label">${esc(label)}</div><div class="value">${esc(txt(value))}</div></div>`}
-function filtered(){let q=$('search').value.trim().toLowerCase();return DATA.stores.filter(s=>!q||String(s.code??'').toLowerCase().includes(q)||String(s.name??'').toLowerCase().includes(q))}
-function listStores(keep){let a=filtered();$('count').textContent=`${a.length.toLocaleString('id-ID')} toko cocok · ${DATA.stores.length.toLocaleString('id-ID')} data toko`;let dl=$('storeCodes');dl.innerHTML=a.map(s=>`<option value="${esc(s.code)}" label="${esc(s.name)} · KDTK ${esc(s.code)}"></option><option value="${esc(s.name)}" label="KDTK ${esc(s.code)}"></option>`).join('');return keep||''}
+// Build every option from server-scoped store records, never a public workbook.
+const keyOf=v=>String(v??'').trim().toUpperCase();
+const sortText=(a,b)=>String(a).localeCompare(String(b),'id',{numeric:true,sensitivity:'base'});
+function scopedStores(){
+ if(!DATA.access)return [];
+ return DATA.access.scope==='area'?DATA.stores.filter(s=>keyOf(s.am)===keyOf(DATA.access.area)):DATA.stores;
+}
+function areaStores(){
+ const am=DATA.access?.scope==='area'?keyOf(DATA.access.area):$('filterAM').value;
+ return scopedStores().filter(s=>!am||keyOf(s.am)===am);
+}
+function supervisorStores(){
+ const as=$('filterAS').value;
+ return areaStores().filter(s=>!as||keyOf(s.as)===as);
+}
+function filtered(){
+ const q=$('search').value.trim().toLowerCase();
+ return supervisorStores().filter(s=>!q||String(s.code??'').toLowerCase().includes(q)||String(s.name??'').toLowerCase().includes(q))
+ .sort((a,b)=>sortText(a.name,b.name)||sortText(a.code,b.code));
+}
+function groupKeys(rows,key){return [...new Set(rows.map(s=>keyOf(s[key])).filter(Boolean))].sort(sortText);}
+function setSelect(id,entries,value='',placeholder=''){
+ const el=$(id);el.replaceChildren();
+ if(placeholder)el.add(new Option(placeholder,''));
+ entries.forEach(([v,label])=>el.add(new Option(label,v)));
+ el.value=entries.some(([v])=>v===value)?value:(placeholder?'':entries[0]?.[0]||'');
+}
+function syncAM(value=''){
+ const locked=DATA.access?.scope==='area',area=keyOf(DATA.access?.area);
+ const keys=locked?[area]:groupKeys(scopedStores(),'am');
+ setSelect('filterAM',keys.map(k=>[k,k]),locked?area:value,locked?'':'Semua AM');
+ $('filterAM').disabled=locked||!DATA.access;
+}
+function syncAS(value=''){
+ const keys=groupKeys(areaStores(),'as');
+ setSelect('filterAS',keys.map(k=>[k,k]),value,'Semua AS');
+ $('filterAS').disabled=!DATA.access||!keys.length;
+}
+function clearStoreDetails(){
+ current='';$('filterStore').value='';
+ $('heroName').textContent='Pilih toko';
+ $('heroSub').textContent='Pilih toko dari dropdown atau cari berdasarkan KDTK / nama.';
+ $('heroCode').innerHTML='—<small>KODE TOKO</small>';
+ ['identity','kpis','charts','monthlyRows','extra'].forEach(id=>{if($(id))$(id).replaceChildren();});
+}
+function showStore(code){
+ const chosen=filtered().find(s=>String(s.code)===String(code));
+ if(!chosen){clearStoreDetails();return;}
+ current=String(chosen.code);$('filterStore').value=current;render(current);
+}
+function listStores({preferred=current,auto=false,exact=false}={}){
+ const rows=filtered(),q=$('search').value.trim().toLowerCase();
+ setSelect('filterStore',rows.map(s=>[String(s.code),s.code+' · '+s.name]),String(preferred||''),'Pilih KDTK / Nama Toko');
+ $('filterStore').disabled=!DATA.access||!rows.length;
+ const dl=$('storeCodes');dl.replaceChildren();
+ rows.forEach(s=>{dl.append(new Option(String(s.name)+' · KDTK '+s.code,String(s.code)),new Option('KDTK '+s.code,String(s.name)));});
+ $('count').textContent=rows.length?num(rows.length)+' toko sesuai filter · '+num(scopedStores().length)+' toko dalam cakupan akun':'Tidak ada toko yang sesuai filter.';
+ let match=rows.find(s=>String(s.code)===String(preferred));
+ if(exact&&q){
+  const codeMatch=rows.find(s=>String(s.code??'').toLowerCase()===q);
+  const names=rows.filter(s=>String(s.name??'').trim().toLowerCase()===q);
+  match=codeMatch||(names.length===1?names[0]:null);
+ }else if(!match&&auto){match=rows[0];}
+ if(match)showStore(String(match.code));else clearStoreDetails();
+}
+function initFilters(previous={}){
+ const locked=DATA.access?.scope==='area';
+ syncAM(previous.am||'');syncAS(previous.as||'');
+ $('search').disabled=false;$('resetFilters').disabled=false;$('search').value=previous.search||'';
+ $('filterScope').textContent=locked?'AM '+DATA.access.area+' terkunci sesuai hak akses. Pilihan AS dan toko hanya dari area ini.':'Pilih AM dan AS untuk mempersempit daftar toko. Ringkasan cabang tetap menampilkan seluruh cabang.';
+ listStores({preferred:previous.store||'',auto:!previous.search,exact:!!previous.search&&!previous.store});
+}
 function chart(items,key,color,fmt){let vals=items.map(m=>n(m[key])),ok=vals.filter(v=>v!==null);if(!ok.length)return '<div class="help">Data tidak tersedia</div>';let min=Math.min(...ok),max=Math.max(...ok),span=max-min||Math.abs(max)||1,w=900,h=190,left=36,right=36,top=28,bottom=42,plotH=h-top-bottom,step=(w-left-right)/Math.max(items.length-1,1),pts=vals.map((v,i)=>v===null?null:[left+i*step,top+plotH-(v-min)/span*plotH]),path=pts.filter(Boolean).map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),labels=pts.map((q,i)=>{if(!q)return '';let label=key==='mg'?pct(vals[i]):jt2(vals[i]);let offset=(i%2===0?-13:22);let y=Math.max(13,Math.min(h-25,q[1]+offset));return `<text class="chart-point-label" x="${q[0]}" y="${y}" text-anchor="middle">${label}</text>`}).join('');return `<div class="chart-scroll"><svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${[0,1,2,3].map(i=>`<line x1="${left}" x2="${w-right}" y1="${top+i*plotH/3}" y2="${top+i*plotH/3}" stroke="#e5ebf3"/>`).join('')}<path d="${path}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((q,i)=>q?`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${color}"><title>${esc(items[i].period)}: ${fmt(vals[i])}</title></circle>`:'').join('')}${labels}${items.map((m,i)=>`<text class="chart-month-label" x="${left+i*step}" y="${h-12}" text-anchor="middle">${esc(m.period.split(' ')[0])}</text>`).join('')}</svg></div><div class="help">Min: ${key==='mg'?pct(min):jt2(min)} · Maks: ${key==='mg'?pct(max):jt2(max)}</div>`}
 function chartCard(title,unit,items,key,color,fmt){return `<div class="chart-card"><div class="chart-head"><div class="chart-title">${title}</div><div class="help">${unit}</div></div>${chart(items,key,color,fmt)}</div>`}
-function render(code){let s=DATA.stores.find(x=>x.code===code);if(!s)return;let m=s.months[s.months.length-1];$('heroName').textContent=s.name;$('heroSub').textContent=`${s.type||'Toko'} · ${s.kecamatan||'—'} · ${s.domain||'—'} · AM ${s.am||'—'} · AS ${s.as||'—'}`;$('heroCode').innerHTML=`${esc(s.code)}<small>KODE TOKO</small>`;
+function render(code){let s=filtered().find(x=>String(x.code)===String(code));if(!s)return;let m=s.months[s.months.length-1];$('heroName').textContent=s.name;$('heroSub').textContent=`${s.type||'Toko'} · ${s.kecamatan||'—'} · ${s.domain||'—'} · AM ${s.am||'—'} · AS ${s.as||'—'}`;$('heroCode').innerHTML=`${esc(s.code)}<small>KODE TOKO</small>`;
 $('identity').innerHTML=[ident('KODE TOKO',s.code),ident('NAMA TOKO',s.name),ident('AM',s.am),ident('AS',s.as),ident('TANGGAL BUKA',dateOnly(s.go)),ident('KECAMATAN',s.kecamatan),ident('DOMAIN',s.domain),ident('TIPE TOKO',s.type),ident('SUB CLASS',s.subclass),ident('TIPE HARGA',s.price_type),`<div class="identity segment"><div class="label">STORE SEGMENT</div><div class="value">${esc(txt(s.segment))}</div></div>`,ident('KOMPETITOR BRAND',s.competitor_brand),ident('KOMPETITOR NAMA',s.competitor_name),ident('JARAK KOMPETITOR',s.competitor_distance===null||s.competitor_distance===''?'—':num(s.competitor_distance)+' m')].join('');
 const daysInPeriod=m.period?new Date(Date.UTC(Number(m.period.split(' ')[1]),({Jan:0,Feb:1,Mar:2,Apr:3,Mei:4,Jun:5,Jul:6,Agu:7,Sep:8,Okt:9,Nov:10,Des:11}[m.period.split(' ')[0]]??0)+1,0)).getUTCDate():31;const periodLabel=m.period?m.period.toUpperCase():'PERIODE TERBARU';const mgAch=(n(s.target_mg)!==null&&Number(s.target_mg)!==0&&n(m.mg)!==null)?(Number(m.mg)/Number(s.target_mg))*100:null;const targetSpd=(n(s.target_sales)===null?null:Number(s.target_sales)/daysInPeriod);const spdGap=(targetSpd===null||n(m.nett)===null)?null:Math.max(0,targetSpd-Number(m.nett));const targetMpd=(n(s.target_margin)===null?null:Number(s.target_margin)/daysInPeriod);const mdpGap=(targetMpd===null||n(m.margin)===null)?null:Math.max(0,targetMpd-Number(m.margin));const mpdNeeded=(n(m.nett)===null||n(s.target_mg)===null||n(m.margin)===null)?null:Math.max(0,(Number(m.nett)*Number(s.target_mg)/100)-Number(m.margin));$('kpis').innerHTML=`<div class="kpi-row target-row">${[card('TARGET SPD',rp(targetSpd),'Target sales nett ÷ '+daysInPeriod+' hari '+m.period),card('TARGET MPD',rp(targetMpd),'Target margin ÷ '+daysInPeriod+' hari '+m.period),card('TARGET %MG',pct(s.target_mg),'Poin persentase')].join('')}</div><div class="kpi-row realization-row">${[gapCard(periodLabel+' · REALISASI SPD',rp(m.nett),rp(spdGap)),gapCard(periodLabel+' · REALISASI MPD',rp(m.margin),rp(mdpGap),rp(mpdNeeded)),mgCard(periodLabel+' · REALISASI %MG',pct(m.mg),'ACH TARGET %MG · '+(mgAch===null?'—':nf2.format(mgAch)+'%'))].join('')}</div>`;
 $('charts').innerHTML=[chartCard('NETT / SPD','Rp · kolom NETT',s.months,'nett','#1677d2',rp),chartCard('%MG','Poin persentase',s.months,'mg','#e29a20',pct)].join('');
 $('monthlyRows').innerHTML=s.months.map(m=>`<tr><td>${esc(m.period)}</td><td>${num(m.hj)}</td><td>${rp(m.nett)}</td><td>${num(m.struk)}</td><td>${rp(m.apc)}</td><td>${rp(m.margin)}</td><td>${pct(m.mg)}</td><td>${rp(m.sales_total)}</td><td>${rp(m.margin_total)}</td></tr>`).join('');
 const extra=$('extra');if(extra)extra.innerHTML=[ident('TARGET SALES',rp(s.target_sales)),ident('TARGET MARGIN Rp',rp(s.target_margin)),ident('TARGET %MG',pct(s.target_mg))].join('')}
 $('period').textContent='UPDATE SUMBER · '+DATA.update.toUpperCase();
-let current='';$('search').addEventListener('input',()=>{let q=$('search').value.trim().toLowerCase();listStores();let exact=DATA.stores.find(s=>String(s.code??'').toLowerCase()===q)||DATA.stores.find(s=>String(s.name??'').trim().toLowerCase()===q);if(exact){current=exact.code;render(current);$('count').textContent=`Toko ditemukan: ${exact.name} · KDTK ${exact.code}`}else {current='';$('heroName').textContent='Pilih toko';$('heroSub').textContent='Masukkan KDTK atau nama toko untuk menampilkan identitas dan performance toko.';$('heroCode').innerHTML='—<small>KODE TOKO</small>';$('identity').innerHTML='';$('kpis').innerHTML='';$('charts').innerHTML='';$('monthlyRows').innerHTML='';if($('extra'))$('extra').innerHTML='';}});
-$('search').addEventListener('change',()=>{let q=$('search').value.trim().toLowerCase(),exact=DATA.stores.find(s=>String(s.code??'').toLowerCase()===q)||DATA.stores.find(s=>String(s.name??'').trim().toLowerCase()===q);if(exact){$('search').value=exact.code;current=exact.code;render(current);$('count').textContent=`Toko ditemukan: ${exact.name} · KDTK ${exact.code}`}else if(q){$('count').textContent='KDTK atau nama toko tidak ditemukan. Periksa kembali pencarian.'}});listStores();
+let current='';
+$('filterAM').addEventListener('change',()=>{
+ if(!DATA.access)return;
+ if(DATA.access.scope==='area')syncAM();
+ $('search').value='';syncAS();listStores({preferred:current,auto:true});
+});
+$('filterAS').addEventListener('change',()=>{
+ if(!DATA.access)return;
+ $('search').value='';listStores({preferred:current,auto:true});
+});
+$('filterStore').addEventListener('change',()=>showStore($('filterStore').value));
+$('search').addEventListener('input',()=>listStores({preferred:'',exact:true}));
+$('search').addEventListener('change',()=>{
+ const q=$('search').value.trim();
+ if(q&&!filtered().length)$('count').textContent='KDTK atau nama toko tidak ditemukan dalam cakupan filter.';
+});
+$('resetFilters').addEventListener('click',()=>{if(DATA.access)initFilters();});
 const refreshButton=$('refreshOnline');
 const homeLink=$('homeLink');
 let sb=null,activeUser=null,loading=false,requestVersion=0;
 function clearData(){
- DATA.stores=[];DATA.update='';DATA.branch=null;
+ DATA.stores=[];DATA.update='';DATA.branch=null;DATA.access=null;
  $('dashboardContent').hidden=true; 
  $('search').value='';$('storeCodes').replaceChildren();
+ ['filterAM','filterAS','filterStore'].forEach(id=>{$(id).replaceChildren();$(id).disabled=true;});
+ $('search').disabled=true;$('resetFilters').disabled=true;$('filterScope').textContent='';$('count').textContent='';
  ['identity','kpis','charts','monthlyRows','branchSummary'].forEach(id=>$(id).replaceChildren());
  $('heroName').textContent='Pilih toko';$('heroSub').textContent='';
  $('heroCode').innerHTML='—<small>KODE TOKO</small>'; $('period').textContent='';
  $('accessInfo').textContent=''; current='';
 }
-function applySecureData(p){
+function applySecureData(p,previous={}){
  if(p.schema!==1||!['branch','area'].includes(p.access?.scope)||!Array.isArray(p.stores)||!p.stores.length||!Array.isArray(p.months)||!p.months.length||typeof p.update!=='string'||!Number.isInteger(p.branch?.count)||!Array.isArray(p.branch.months))throw Error('Format data %MG belum sesuai.');
  const months=p.months.map(m=>m.period);
  if(!months.every(x=>/^(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des) [0-9]{4}$/.test(x)))throw Error('Periode data tidak valid.');
  if(p.stores.some(s=>!Array.isArray(s.months)||s.months.length!==months.length||s.months.some((m,i)=>m.period!==months[i])||(p.access.scope==='area'&&s.am!==p.access.area)))throw Error('Data toko tidak sesuai dengan cakupan akses.');
  const latest=p.branch.months.at(-1);
  if(!latest||latest.period!==months.at(-1))throw Error('Ringkasan cabang belum sesuai.');
- DATA.stores=p.stores; DATA.update=p.update; DATA.branch=p.branch;
+ if(p.access.role==='AM'&&(p.access.scope!=='area'||!keyOf(p.access.area)))throw Error('Cakupan akun AM tidak valid.');
+ DATA.stores=p.stores; DATA.update=p.update; DATA.branch=p.branch; DATA.access=p.access;
  $('accessInfo').textContent=p.access.scope==='area'?'AM '+p.access.area+' · Detail toko area sendiri':'Akses seluruh cabang · '+p.access.role;
  $('period').textContent='UPDATE SUMBER · '+p.update.toUpperCase();
  $('targetTitle').textContent='TARGET & PERFORMANCE '+months.at(-1).toUpperCase();
@@ -244,7 +353,7 @@ function applySecureData(p){
  $('branchSummary').innerHTML=[ident('TOTAL TOKO CABANG',num(p.branch.count)),ident('SALES NETT TOTAL',rp(latest.sales_total)),ident('MARGIN NETT TOTAL',rp(latest.margin_total)),ident('%MG CABANG',pct(latest.mg))].join('');
  $('branchNote').textContent='Akumulasi periode '+months.at(-1)+' sesuai data master. %MG cabang = total margin ÷ total sales nett × 100%.';
  document.querySelector('.footer').textContent='Sumber: MONITORING %MG CABANG.xlsx · Sheet Pertoko · Update '+p.update+'.';
- listStores(); $('search').value=DATA.stores[0].code; current=DATA.stores[0].code; render(current);
+ initFilters(previous);
  $('dashboardContent').hidden=false;
  $('uploadStatus').className='upload-status success';
  $('uploadStatus').textContent='Data online berhasil dimuat · '+num(DATA.stores.length)+' toko dalam cakupan akses · '+p.update;
@@ -252,7 +361,7 @@ function applySecureData(p){
 async function loadSecure(){
  if(loading)return;
  loading=true;refreshButton.disabled=true;
- const prev=$('search').value; const version=++requestVersion;
+ const previous={am:$('filterAM').value,as:$('filterAS').value,store:current,search:$('search').value}; const version=++requestVersion;
  clearData();
  const status=$('uploadStatus');status.className='upload-status';status.textContent='Memverifikasi sesi dan memuat data %MG…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
@@ -277,9 +386,7 @@ async function loadSecure(){
   if(version!==requestVersion)return;
   if(res.status===401){clearData();status.textContent='Sesi tidak valid. Silakan login kembali.';await sb.auth.signOut({scope:'local'});location.replace('index.html?menu=mg_toko');return;}
   if(!res.ok)throw Error(p.error||'HTTP '+res.status);
-  applySecureData(p);
-  const chosen=DATA.stores.find(s=>s.code===prev);
-  if(chosen){$('search').value=chosen.code;current=chosen.code;listStores();render(current);}
+  applySecureData(p,previous);
  }catch(e){
   if(version!==requestVersion)return;
   clearData();status.className='upload-status error';status.textContent='Gagal memuat: '+(e.name==='AbortError'?'Waktu tunggu melebihi 45 detik. Coba refresh.':e.message);
