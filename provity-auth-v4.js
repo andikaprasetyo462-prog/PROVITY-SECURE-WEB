@@ -202,14 +202,15 @@
         form.append('dataset', $('dataset').value);
         const { data: { session } } = await sb.auth.getSession();
         if (!session) throw new Error('Sesi berakhir. Silakan login kembali.');
-        const response = await fetch(config.url.replace(/\/$/, '') + '/functions/v1/portal-data', {
+        const endpoint = $('dataset').value === 'sales_custab' ? 'portal-custab' : 'portal-data';
+        const response = await fetch(config.url.replace(/\/$/, '') + '/functions/v1/' + endpoint, {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + session.access_token, apikey: config.key },
           body: form
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'Upload gagal.');
-        $('uploadStatus').textContent = 'Upload berhasil. Commit GitHub: ' + result.commit;
+        $('uploadStatus').textContent = (result.message || 'Upload berhasil.') + ' Commit GitHub: ' + result.commit + (result.history_saved === false ? ' Riwayat gagal diperbarui.' : '');
       } catch (error) {
         $('uploadStatus').textContent = error.message || 'Upload gagal.';
       } finally {
